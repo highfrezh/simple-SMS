@@ -1,22 +1,29 @@
 using Microsoft.EntityFrameworkCore;
 using University.API.Data;
+using University.API.Data.Repositories;
+using University.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Get connection string from appsettings.json
+// Database Configuration
 var connectionString = builder.Configuration.GetConnectionString("DevelopmentConnection");
-
-// Add DbContext to DI container
 builder.Services.AddDbContext<UniversityDbContext>(options =>
     options.UseSqlServer(connectionString));
 
+// Register Repositories
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+
+// Register Services
+builder.Services.AddScoped<IStudentService, StudentService>();
+
+// Add Controllers and Swagger
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure the HTTP pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
