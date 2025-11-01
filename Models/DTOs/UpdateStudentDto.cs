@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace University.API.Models
+namespace University.API.Models.DTOs
 {
     public class UpdateStudentDto
     {

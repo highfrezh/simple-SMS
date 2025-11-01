@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using University.API.Models;
+using University.API.Models.DTOs;
 using University.API.Services;
 
 namespace University.API.Controllers

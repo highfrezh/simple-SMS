@@ -12,9 +12,11 @@ builder.Services.AddDbContext<UniversityDbContext>(options =>
 
 // Register Repositories
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 
 // Register Services
 builder.Services.AddScoped<IStudentService, StudentService>();
+builder.Services.AddScoped<ICourseService, CourseService>();
 
 // Add Controllers and Swagger
 builder.Services.AddControllers();

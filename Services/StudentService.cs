@@ -1,5 +1,6 @@
 using University.API.Data.Repositories;
 using University.API.Models;
+using University.API.Models.DTOs;
 
 namespace University.API.Services
 {
