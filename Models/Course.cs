@@ -9,8 +9,12 @@ namespace University.API.Models
         public string Department { get; set; }
         public DateTime CreatedDate { get; set; }
 
+        // Navigation property - one course can have many enrollments
+        public virtual ICollection<Enrollment> Enrollments { get; set; }
+
         public Course()
         {
+            Enrollments = new HashSet<Enrollment>(); // Initialize the collection
             CreatedDate = DateTime.UtcNow;
         }
     }

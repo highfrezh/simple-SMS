@@ -19,6 +19,7 @@ namespace University.API.Data
             ConfigureStudentEntity(modelBuilder);
             ConfigureCourseEntity(modelBuilder);
             ConfigureEnrollmentEntity(modelBuilder);
+            
         }
 
         private void ConfigureStudentEntity(ModelBuilder modelBuilder)
@@ -90,17 +91,33 @@ namespace University.API.Data
 
         private void ConfigureEnrollmentEntity(ModelBuilder modelBuilder)
         {
-            // We'll complete this in Module 6 (Relationships)
             modelBuilder.Entity<Enrollment>(entity =>
             {
                 entity.HasKey(e => e.EnrollmentId);
+                entity.ToTable("Enrollments");
                 
+                // Configure relationships
+                entity.HasOne(e => e.Student)
+                    .WithMany(s => s.Enrollments)
+                    .HasForeignKey(e => e.StudentId)
+                    .OnDelete(DeleteBehavior.Cascade); // If student deleted, delete enrollments
+
+                entity.HasOne(e => e.Course)
+                    .WithMany(c => c.Enrollments)
+                    .HasForeignKey(e => e.CourseId)
+                    .OnDelete(DeleteBehavior.Cascade); // If course deleted, delete enrollments
+
+                // Property configurations
                 entity.Property(e => e.EnrollmentDate)
                     .HasDefaultValueSql("GETUTCDATE()");
                     
                 entity.Property(e => e.Grade)
-                    .HasConversion<string>()
                     .HasMaxLength(2);
+
+                // Unique constraint - a student can't be enrolled in same course twice
+                entity.HasIndex(e => new { e.StudentId, e.CourseId })
+                    .IsUnique()
+                    .HasDatabaseName("IX_Enrollments_Student_Course_Unique");
             });
         }
     }
