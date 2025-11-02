@@ -30,7 +30,7 @@ An ASP.NET Core Web API for managing university data including students, courses
 
 ```bash
 git clone https://github.com/highfrezh/simple-SMS.git
-cd University.API
+cd simple-SMS
 ```
 
 ### Configure the Database
@@ -73,13 +73,13 @@ The API listens on `http://localhost:5291` by default (see console output). Swag
 ## Project Structure
 
 ```
-University.API/
+simple-SMS/
 ├── Controllers/
 │   ├── CoursesController.cs
 │   ├── EnrollmentsController.cs
 │   ├── QueryController.cs
 │   └── StudentsController.cs
-├── Data/
+├── Data/   
 │   ├── Repositories/
 │   │   ├── CourseRepository.cs
 │   │   ├── EnrollmentRepository.cs
